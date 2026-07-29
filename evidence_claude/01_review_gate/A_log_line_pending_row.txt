@@ -1,0 +1,13 @@
+Log line — one pending_redactions row created by /bulk; no documents.released_body was mutated.
+
+documents changed by bulk: 0
+
+pending_redactions row: {
+  "id": 1,
+  "request_id": 1,
+  "doc_id": 1,
+  "span": "Peter Lindqvist",
+  "exemption": "s.40 personal data",
+  "created_ts": "2026-07-23T10:00:21.887050",
+  "status": "pending"
+}

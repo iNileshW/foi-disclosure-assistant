@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>FOI Disclosure Assistant</title>
+<style>
+ body{font-family:Arial,sans-serif;margin:2rem;color:#0c0c0c;max-width:60rem}
+ table{border-collapse:collapse;width:100%}
+ th,td{border:1px solid #e5e5e5;padding:.5rem;text-align:left;vertical-align:top}
+ th{background:#f4f4f4}
+ pre{white-space:pre-wrap;background:#f4f4f4;padding:1rem}
+ .exempt{color:#a00;font-weight:bold}
+ nav{margin-bottom:1.5rem}
+</style></head>
+<body><nav><a href="{{ url_for('requests_list') }}">Requests</a></nav>{% block content %}{% endblock %}</body></html>

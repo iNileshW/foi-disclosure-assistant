@@ -1,0 +1,10 @@
+Log line — one redaction_log row per applied redaction (span, exemption, reviewer, timestamp).
+
+{
+  "id": 1,
+  "ts": "2026-07-23T10:00:21.928616",
+  "doc_id": 1,
+  "span": "Peter Lindqvist",
+  "exemption": "s.40 personal data",
+  "reviewer": "J. Officer"
+}

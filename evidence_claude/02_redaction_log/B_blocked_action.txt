@@ -1,0 +1,4 @@
+Blocked action — apply_redaction refuses to write released_body or log row unless both reviewer and exemption are present.
+
+apply_redaction(1, span, 's.40', reviewer=''):   ValueError: reviewer required
+apply_redaction(1, span, exemption='', reviewer='J. Officer'):   ValueError: exemption required

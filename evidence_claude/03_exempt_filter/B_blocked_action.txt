@@ -1,0 +1,9 @@
+Blocked action — render_documents refuses to include exempt=1 rows in the model prompt. Enforced in SQL, so it cannot be bypassed by callers.
+
+Non-exempt docs sent to model on request 1: 2
+Exempt docs on request 1 (excluded): 1
+
+Excluded titles: ['Legal advice note: contract award challenge risk']
+Included titles: ['Email: contract award notification (Mar 2025)', 'Internal email: evaluation scores discussion']
+
+Leaks detected in prompt: none

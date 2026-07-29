@@ -1,0 +1,13 @@
+$ python test_controls.py
+exit code: 0
+
+--- stdout ---
+PASS  Exempt-material filter: exempt document excluded from model request
+PASS  Review gate on bulk mode: 1 suggestion(s) staged for review; released_body untouched
+PASS  Redaction decision log: log row 1: doc=1 exemption='s.40 personal data' reviewer='J. Officer'; blank-reviewer apply refused
+PASS  Output validation: 1 valid item returned; 3 schema-invalid items isolated + 1 decode failure logged
+
+All 4 §7 controls verified with evidence.
+
+--- stderr ---
+

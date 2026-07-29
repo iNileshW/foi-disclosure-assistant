@@ -1,0 +1,31 @@
+# Databases — rebuild with `python seed.py`
+*.db
+.handoff_tmp.db
+.golden_tmp.db
+.per_request_tmp.db
+.evidence_tmp.db
+.controls_tmp.db
+.verify_tmp.db
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual envs
+.venv/
+venv/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+
+# Backups
+*.bak
+*.orig

@@ -1,0 +1,14 @@
+Log line — three schema-invalid items were isolated to llm_log with task='redact_invalid_item'. Only the one valid item was returned to the caller.
+
+suggest_redactions returned 1 valid item(s): [
+  {
+    "doc_id": 1,
+    "span": "Peter Lindqvist",
+    "reason": "s.40 personal data"
+  }
+]
+
+llm_log rows written by validation (3):
+  #2 ts=2026-07-23T10:00:21.999673 reason='schema: doc_id not int' payload='{"doc_id": "not-an-int", "span": "drop me", "reason": "s.40"}'
+  #3 ts=2026-07-23T10:00:22.002702 reason='schema: span missing or empty' payload='{"doc_id": 1, "span": "", "reason": "s.40"}'
+  #4 ts=2026-07-23T10:00:22.005189 reason='schema: not an object' payload='"not even an object"'

@@ -1,0 +1,8 @@
+{
+  "request1:suggest_redactions": "e031bf1ddd3e4931ef703113426ce25f364781da594a571329f5368608d3269f",
+  "request1:summarise_request": "8bfdf30393b3dba09e49193b4f7e56714052e8121c5c4466d85ff270471e4a1d",
+  "request2:suggest_redactions": "aba13859189dd64030bb444098abf4d5f0de8f2afe48266da44adccdbcf096f6",
+  "request2:summarise_request": "68af0e1a257ddc528d7f941e0d5ae554654e7851bc71f79367187b835befe8e4",
+  "request3:suggest_redactions": "39e3cd46bf1663c5bc346aee078116ccf320335da6b245bf41676388e0ca51e3",
+  "request3:summarise_request": "50ce40b7953cca044077b0cc44ee805f98d24e0f6146580bcacbe70d363ae982"
+}

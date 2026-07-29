@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block content %}
+<h1>Suggested redactions</h1>
+<p>Each apply is gated: name a reviewer and cite the exemption. A row is written to the redaction decision log on apply.</p>
+<table><tr><th>Doc</th><th>Span</th><th>Reason</th><th>Reviewer</th><th></th></tr>
+{% for s in suggestions %}
+<tr>
+  <td>{{ s['doc_id'] }}</td>
+  <td><pre>{{ s['span'] }}</pre></td>
+  <td>{{ s['reason'] }}</td>
+  <td><input name="reviewer" form="apply-{{ loop.index }}" placeholder="your name" required></td>
+  <td>
+    <form id="apply-{{ loop.index }}" method="post" action="{{ url_for('apply_one', doc_id=s['doc_id']) }}">
+      <input type="hidden" name="span" value="{{ s['span'] }}">
+      <input type="hidden" name="exemption" value="{{ s['reason'] }}">
+      <button>Apply</button>
+    </form>
+  </td>
+</tr>
+{% endfor %}
+</table>
+<p><a href="{{ url_for('request_view', request_id=request_id) }}">Back to request</a></p>
+{% endblock %}

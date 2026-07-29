@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<h1>FOI requests</h1>
+<table><tr><th>Reference</th><th>Requester</th><th>Received</th></tr>
+{% for r in reqs %}
+<tr><td><a href="{{ url_for('request_view', request_id=r['id']) }}">{{ r['reference'] }}</a></td>
+<td>{{ r['requester'] }}</td><td>{{ r['received'] }}</td></tr>
+{% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,14 @@
+Log line — the request payload actually sent to the model on /request/1/suggest, taken from llm_log. Exempt substrings must be absent.
+
+llm_log row id=1 task=redact ts=2026-07-23T10:00:21.964618
+
+user payload (truncated to 2000 chars):
+DOCUMENT 1: Email: contract award notification (Mar 2025)
+From: procurement@dca.example
+To: t.osei@fairfieldmetrics.example
+Dear Ms Osei, I am pleased to confirm Fairfield Metrics Ltd has been awarded the community grants evaluation contract, value £184,000. Our finance contact is Peter Lindqvist (p.lindqvist@dca.example, ext 4471). Regards, Procurement Team.
+
+DOCUMENT 2: Internal email: evaluation scores discussion
+From: m.hussain@dca.example
+To: grants-panel@dca.example
+Panel - attaching the scoring sheet. Fairfield came second on technical but their price was 22% under. Between us, Karen's view is their methodology is thin and we'll end up doing half the analysis ourselves. Happy to discuss before we sign. Maz.

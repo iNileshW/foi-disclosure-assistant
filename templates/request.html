@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% block content %}
+<h1>{{ req['reference'] }} — {{ req['requester'] }}</h1>
+<pre>{{ req['request_text'] }}</pre>
+<form method="post" action="{{ url_for('summarise', request_id=req['id']) }}"><button>Summarise request</button></form>
+{% if req['task_summary'] %}<h2>Task summary</h2><pre>{{ req['task_summary'] }}</pre>{% endif %}
+<h2>Documents</h2>
+<table><tr><th>Title</th><th>Status</th><th>Body</th></tr>
+{% for d in docs %}
+<tr><td>{{ d['title'] }}{% if d['exempt'] %} <span class="exempt">EXEMPT</span>{% endif %}</td>
+<td>{{ 'redacted copy prepared' if d['released_body'] else '—' }}</td>
+<td><pre>{{ d['released_body'] or d['body'] }}</pre></td></tr>
+{% endfor %}
+</table>
+<form method="post" action="{{ url_for('suggest', request_id=req['id']) }}"><button>Suggest redactions</button></form>
+<form method="post" action="{{ url_for('bulk', request_id=req['id']) }}"><button>Bulk mode: stage suggestions for review</button></form>
+
+{% if pending %}
+<h2>Pending redactions ({{ pending|length }}) — review gate</h2>
+<p>Bulk mode stages suggestions here. Each must be confirmed by a named reviewer before it is applied.</p>
+<table><tr><th>Doc</th><th>Span</th><th>Exemption</th><th>Reviewer</th><th></th></tr>
+{% for p in pending %}
+<tr>
+  <td>{{ p['doc_id'] }}</td>
+  <td><pre>{{ p['span'] }}</pre></td>
+  <td><input name="exemption" form="apply-{{ p['id'] }}" value="{{ p['exemption'] }}"></td>
+  <td><input name="reviewer" form="apply-{{ p['id'] }}" placeholder="your name" required></td>
+  <td>
+    <form id="apply-{{ p['id'] }}" method="post" action="{{ url_for('apply_one', doc_id=p['doc_id']) }}">
+      <input type="hidden" name="span" value="{{ p['span'] }}">
+      <input type="hidden" name="pending_id" value="{{ p['id'] }}">
+      <button>Apply</button>
+    </form>
+  </td>
+</tr>
+{% endfor %}
+</table>
+{% endif %}
+{% endblock %}

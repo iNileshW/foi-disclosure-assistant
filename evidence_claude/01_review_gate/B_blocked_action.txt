@@ -1,0 +1,5 @@
+Blocked action — /doc/1/apply refused with 400 because reviewer was blank.
+
+HTTP 400 Apply requires span, exemption and reviewer.
+
+POST /request/1/bulk → HTTP 302 (redirect to request page; nothing applied)
